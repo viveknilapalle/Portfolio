@@ -8,7 +8,7 @@ type TagProps = {
 };
 
 const tones = {
-  default: "border-line bg-white/[0.03] text-fg-2",
+  default: "border-line bg-hover-soft text-fg-2",
   primary: "border-primary/30 bg-primary/10 text-primary-soft",
   accent: "border-accent/30 bg-accent/10 text-accent-soft",
 };

@@ -47,7 +47,7 @@ export function SkillGroup({ group, usage = {}, compact = false, className }: Sk
               key={item}
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm",
-                used ? "border-primary/35 bg-primary/10 text-fg" : "border-line bg-white/[0.02] text-fg-2",
+                used ? "border-primary/35 bg-primary/10 text-fg" : "border-line bg-hover-soft text-fg-2",
               )}
             >
               {used && <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />}

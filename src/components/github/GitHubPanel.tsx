@@ -37,7 +37,7 @@ export function GitHubStats({ overview, className }: { overview: GitHubOverview;
       {overview.languages.length > 0 && (
         <div className="mt-7">
           <p className="text-xs text-muted">Most-used languages across repositories</p>
-          <div className="mt-3 flex h-2 overflow-hidden rounded-full bg-white/5" aria-hidden="true">
+          <div className="mt-3 flex h-2 overflow-hidden rounded-full bg-hover" aria-hidden="true">
             {overview.languages.map((lang) => (
               <span key={lang.name} style={{ width: `${lang.share * 100}%`, backgroundColor: colorFor(lang.name) }} />
             ))}

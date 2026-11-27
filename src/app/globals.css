@@ -1,11 +1,7 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/*
- * Design tokens. The palette is carried over from the original portfolio
- * (primary #6c63ff, accent #ff6584, base #0f0f1a, navy cards #16213e) and
- * extended with tints that meet WCAG AA contrast for text on the dark base.
- */
+/* The dark palette preserves the original brand; light mode overrides these tokens below. */
 @theme {
   --color-base: #0b0b16;
   --color-base-2: #0f0f1a;
@@ -24,6 +20,9 @@
   --color-muted: #a0a0b4;
   --color-line: rgb(150 145 255 / 0.14);
   --color-line-strong: rgb(150 145 255 / 0.28);
+  --color-hover: rgb(255 255 255 / 0.05);
+  --color-hover-strong: rgb(255 255 255 / 0.06);
+  --color-hover-soft: rgb(255 255 255 / 0.02);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-poppins), var(--font-inter), ui-sans-serif, sans-serif;
@@ -47,6 +46,30 @@
     0%, 100% { box-shadow: 0 0 0 0 rgb(74 222 128 / 0.5); }
     50% { box-shadow: 0 0 0 5px rgb(74 222 128 / 0); }
   }
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --color-base: #f8f8fc;
+  --color-base-2: #f2f1f8;
+  --color-surface: #ffffff;
+  --color-surface-2: #f1f0f9;
+  --color-navy: #ecebf5;
+
+  --color-primary: #5e56dc;
+  --color-primary-dark: #4941c7;
+  --color-primary-soft: #5149ca;
+  --color-accent: #d94e70;
+  --color-accent-soft: #bd3657;
+
+  --color-fg: #1b1b2b;
+  --color-fg-2: #45465a;
+  --color-muted: #696a7d;
+  --color-line: rgb(76 70 128 / 0.12);
+  --color-line-strong: rgb(76 70 128 / 0.24);
+  --color-hover: rgb(24 27 54 / 0.045);
+  --color-hover-strong: rgb(94 86 220 / 0.07);
+  --color-hover-soft: rgb(94 86 220 / 0.035);
 }
 
 @layer base {
@@ -180,7 +203,7 @@
 }
 .prose-portfolio :where(h2, h3):hover .heading-anchor { opacity: 1; }
 .prose-portfolio :where(code):not(:where(pre code)) {
-  background: rgb(108 99 255 / 0.14);
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
   border: 1px solid var(--color-line);
   border-radius: 6px;
   padding: 0.1em 0.4em;

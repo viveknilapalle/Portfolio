@@ -4,8 +4,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { Close, Download, Menu } from "@/components/icons";
+import { Close, Download, Menu, Moon, Sun } from "@/components/icons";
 import { buttonClasses } from "@/components/ui/Button";
+import { useTheme } from "@/app/providers";
 import { isActivePath, navItems } from "@/lib/navigation";
 import { cn } from "@/lib/utils";
 
@@ -17,6 +18,7 @@ type NavbarProps = {
 
 export function Navbar({ firstName, lastName, resume }: NavbarProps) {
   const pathname = usePathname();
+  const { theme, toggleTheme } = useTheme();
   // The menu is "open for a path": navigating anywhere closes it without an effect.
   const [openedAt, setOpenedAt] = useState<string | null>(null);
   const open = openedAt === pathname;
@@ -99,7 +101,7 @@ export function Navbar({ firstName, lastName, resume }: NavbarProps) {
                   <motion.span
                     layoutId="nav-active"
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-full border border-line-strong bg-white/[0.06]"
+                    className="absolute inset-0 rounded-full border border-line-strong bg-hover-strong"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
                   />
                 )}
@@ -109,6 +111,16 @@ export function Navbar({ firstName, lastName, resume }: NavbarProps) {
         </ul>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-line px-3 text-fg transition-colors hover:bg-hover"
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+            onClick={toggleTheme}
+          >
+            {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
+            <span className="hidden text-sm lg:inline">{theme === "dark" ? "Light" : "Dark"}</span>
+          </button>
           <a href={resume} target="_blank" rel="noopener noreferrer" className={buttonClasses({ variant: "secondary", size: "sm", className: "max-sm:hidden" })}>
             <Download size={15} />
             Resume
@@ -116,7 +128,7 @@ export function Navbar({ firstName, lastName, resume }: NavbarProps) {
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-full border border-line text-fg transition-colors hover:bg-white/5 md:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-line text-fg transition-colors hover:bg-hover md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -152,7 +164,7 @@ export function Navbar({ firstName, lastName, resume }: NavbarProps) {
                       aria-current={active ? "page" : undefined}
                       className={cn(
                         "flex items-center justify-between rounded-2xl px-4 py-3.5 font-display text-2xl font-medium transition-colors",
-                        active ? "bg-primary/12 text-fg" : "text-fg-2 hover:bg-white/5 hover:text-fg",
+                        active ? "bg-primary/12 text-fg" : "text-fg-2 hover:bg-hover hover:text-fg",
                       )}
                     >
                       {item.label}

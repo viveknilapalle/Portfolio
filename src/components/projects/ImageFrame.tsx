@@ -36,7 +36,7 @@ export function ImageFrame({
         <span className="size-2.5 rounded-full bg-[#28c840]/80" />
         {label && <span className="ml-3 truncate font-mono text-[0.68rem] text-muted">{label}</span>}
       </div>
-      <div className={cn("relative overflow-hidden", aspect, fit === "contain" && "bg-white/[0.02]")}>
+      <div className={cn("relative overflow-hidden", aspect, fit === "contain" && "bg-hover-soft")}>
         <Image
           src={src}
           alt={alt}

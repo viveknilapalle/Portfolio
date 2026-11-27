@@ -16,7 +16,7 @@ const variants: Record<Variant, string> = {
     "hover:-translate-y-0.5 hover:shadow-[0_14px_32px_-12px_rgb(108_99_255/0.9)] hover:from-[#7a72ff] hover:to-primary",
   secondary:
     "border border-line-strong bg-surface/60 text-fg backdrop-blur hover:-translate-y-0.5 hover:border-primary-soft/60 hover:bg-surface-2",
-  ghost: "text-fg-2 hover:text-fg hover:bg-white/5",
+  ghost: "text-fg-2 hover:text-fg hover:bg-hover",
 };
 
 const sizes: Record<Size, string> = {

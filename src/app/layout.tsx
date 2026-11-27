@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Inter, JetBrains_Mono, Poppins } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/layout/Footer";
@@ -32,7 +33,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const viewport: Viewport = {
   themeColor: "#0b0b16",
-  colorScheme: "dark",
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
@@ -52,7 +52,22 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   };
 
   return (
-    <html lang="en" className={`${inter.variable} ${poppins.variable} ${jetbrains.variable}`}>
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${inter.variable} ${poppins.variable} ${jetbrains.variable}`}
+    >
+      <head>
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`try {
+  const savedTheme = localStorage.getItem("portfolio-theme");
+  document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
+} catch (error) {
+  console.error("Unable to read the saved portfolio theme.", error);
+}`}
+        </Script>
+      </head>
       <body className="min-h-dvh">
         <a
           href="#main"
