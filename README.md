@@ -1,6 +1,6 @@
 # Vivek Nilapalle — Portfolio
 
-Personal portfolio and project case studies, built with Next.js and statically generated from content stored in this repository. Live at [viveknilapalle.vercel.app](https://viveknilapalle.vercel.app).
+Personal portfolio and project case studies, built with Next.js and statically generated from content stored in this repository. Live at [viveknilapalle.vercel.app](https://viveknilaplle.vercel.app/).
 
 Everything personal (profile, skills, education, projects, experiments, posts) lives in [`content/`](content). The UI only reads that data, so **adding a project or an article never requires touching a component**: edit a file, commit, push, and Vercel redeploys.
 
